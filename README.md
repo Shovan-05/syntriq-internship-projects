@@ -71,7 +71,7 @@ An interactive quiz application where users can attempt questions and receive in
 
 ## 👨‍💻 Author
 
-Your Name
+Shovan Praharaj
 
 ---
 
