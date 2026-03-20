@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+<style>
+body {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#eaeaea;
+  font-family:sans-serif;
+}
+
+.calculator {
+  background:#1e1e1e;
+  padding:20px;
+  border-radius:12px;
+  width:280px;
+}
+
+.display {
+  width:100%;
+  height:50px;
+  margin-bottom:10px;
+  font-size:22px;
+  text-align:right;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+button {
+  padding:15px;
+  font-size:18px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#333;
+  color:white;
+}
+
+button:hover {
+  background:#555;
+}
+
+.op { background:#ff9500; }
+.equal { background:#28a745; grid-column:span 2; }
+.clear { background:#dc3545; }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <input type="text" id="display" class="display" readonly>
+
+  <div class="grid">
+    <button class="clear">C</button>
+    <button class="op">/</button>
+    <button class="op">*</button>
+    <button class="op">-</button>
+
+    <button>7</button><button>8</button><button>9</button>
+    <button class="op">+</button>
+
+    <button>4</button><button>5</button><button>6</button>
+    <button>.</button>
+
+    <button>1</button><button>2</button><button>3</button>
+    <button class="equal">=</button>
+
+    <button>0</button>
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let buttons = document.querySelectorAll("button");
+
+let current = "";
+let operator = "";
+let previous = "";
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    let value = btn.textContent;
+
+    if (value === "C") {
+      current = previous = operator = "";
+      display.value = "";
+    }
+    else if (value === "=") {
+      if (previous && current && operator) {
+        let result = operate(previous, current, operator);
+        display.value = result;
+        current = result;
+        previous = operator = "";
+      }
+    }
+    else if (["+", "-", "*", "/"].includes(value)) {
+      if (current === "") return;
+      operator = value;
+      previous = current;
+      current = "";
+    }
+    else {
+      current += value;
+      display.value = current;
+    }
+  });
+});
+
+function operate(a, b, op) {
+  a = parseFloat(a);
+  b = parseFloat(b);
+
+  if (op === "+") return a + b;
+  if (op === "-") return a - b;
+  if (op === "*") return a * b;
+  if (op === "/") return b !== 0 ? a / b : "Error";
+}
+</script>
+
+</body>
+</html>
+

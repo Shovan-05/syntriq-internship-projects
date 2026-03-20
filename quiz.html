@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Quiz Platform</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.question {
+  margin-bottom: 15px;
+}
+
+.options label {
+  display: block;
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.result {
+  text-align: center;
+  font-size: 20px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Quiz App</h2>
+  <form id="quizForm"></form>
+  <button onclick="submitQuiz()">Submit</button>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const quizData = [
+  {
+    question: "What is the capital of India?",
+    options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+    answer: "Delhi"
+  },
+  {
+    question: "Which language runs in the browser?",
+    options: ["Python", "C++", "JavaScript", "Java"],
+    answer: "JavaScript"
+  },
+  {
+    question: "2 + 2 = ?",
+    options: ["3", "4", "5", "6"],
+    answer: "4"
+  }
+];
+
+const form = document.getElementById("quizForm");
+
+function loadQuiz() {
+  quizData.forEach((q, index) => {
+    let div = document.createElement("div");
+    div.classList.add("question");
+
+    let html = `<p>${index + 1}. ${q.question}</p>`;
+    
+    q.options.forEach(opt => {
+      html += `
+        <label>
+          <input type="radio" name="q${index}" value="${opt}">
+          ${opt}
+        </label>
+      `;
+    });
+
+    div.innerHTML = html;
+    form.appendChild(div);
+  });
+}
+
+function submitQuiz() {
+  let score = 0;
+
+  quizData.forEach((q, index) => {
+    let selected = document.querySelector(`input[name="q${index}"]:checked`);
+    if (selected && selected.value === q.answer) {
+      score++;
+    }
+  });
+
+  document.getElementById("result").innerText =
+    `You scored ${score} out of ${quizData.length}`;
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
